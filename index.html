@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Key Clicker - Cuida el Agua</title>
+  <!-- Enlace al archivo CSS -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div class="contenedor-juego">
+    
+    <!-- Encabezado principal -->
+    <header class="encabezado">
+      <h1>KEY CLICKER</h1>
+      <button id="btn-pausa" class="btn-pausa">II PAUSA</button>
+    </header>
+
+    <!-- Barra de estadísticas y medidor de agua -->
+    <section class="estadisticas">
+      <div class="dato-caja">NIVEL: <span id="nivel">1</span></div>
+      <div class="dato-caja">PUNTOS: <span id="puntos">0</span></div>
+      <div class="dato-caja">RANGO: <span id="rango" class="rango-destacado">B</span></div>
+      
+      <div class="contenedor-agua">
+        <span>AGUA DESPERDICIADA:</span>
+        <div class="barra-progreso">
+          <div id="barra-agua" class="relleno-agua"></div>
+        </div>
+        <span><span id="litros">0</span>/150 L</span>
+      </div>
+    </section>
+
+    <!-- Tablero de 3x3 llaves -->
+    <main id="tablero" class="tablero">
+      <button class="llave cerrada" data-indice="0">
+        🚰
+        <span>Cerrada</span>
+      </button>
+      <button class="llave abierta" data-indice="1">
+        💧
+        <span>¡Haz clic!</span>
+      </button>
+      <button class="llave cerrada" data-indice="2">
+        🚰
+        <span>Cerrada</span>
+      </button>
+      <button class="llave cerrada" data-indice="3">
+        🚰
+        <span>Cerrada</span>
+      </button>
+      <button class="llave cerrada" data-indice="4">
+        🚰
+        <span>Cerrada</span>
+      </button>
+      <button class="llave cerrada" data-indice="5">
+        🚰
+        <span>Cerrada</span>
+      </button>
+      <button class="llave cerrada" data-indice="6">
+        🚰
+        <span>Cerrada</span>
+      </button>
+      <button class="llave cerrada" data-indice="7">
+        🚰
+        <span>Cerrada</span>
+      </button>
+      <button class="llave cerrada" data-indice="8">
+        🚰
+        <span>Cerrada</span>
+      </button>
+    </main>
+
+    <!-- Panel inferior de reglas y condiciones -->
+    <footer class="panel-reglas">
+      <div class="caja-info">
+        <h3>REGLAS:</h3>
+        <ul>
+          <li>¡Solo dale clics a las llaves <strong>ABIERTAS</strong>!</li>
+          <li>No des clics a las llaves cerradas.</li>
+        </ul>
+      </div>
+
+      <div class="caja-info">
+        <h3>GANA / PIERDE:</h3>
+        <ul>
+          <li>Ganas al llegar al <strong>nivel 25</strong> en automático.</li>
+          <li>Consigues <strong>Rango S+</strong> pasando el nivel 45.</li>
+          <li>Pierdes si desperdicias <strong>100 L</strong> de agua.</li>
+        </ul>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Ventana emergente (Modal) para Victoria o Derrota -->
+  <div id="modal-fin" class="modal oculto">
+    <div class="modal-contenido">
+      <h2 id="modal-titulo">¡Juego Terminado!</h2>
+      <p id="modal-mensaje">Alcanzaste el nivel 10 con Rango A.</p>
+      <button id="btn-reiniciar" class="btn-principal">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <!-- Enlace al futuro archivo JavaScript -->
+  <script src="key_clicker.js"></script>
+</body>
+</html>

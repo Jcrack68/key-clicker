@@ -1,0 +1,271 @@
+/* =========================================
+   ESTILOS GENERALES - KEY CLICKER
+   ========================================= */
+:root {
+  --fondo: #eef2f5;
+  --panel: #ffffff;
+  --borde: #cbd5e1;
+  --texto: #1e293b;
+  --azul-agua: #0284c7;
+  --azul-claro: #e0f2fe;
+  --rojo-alerta: #dc2626;
+  --verde-exito: #16a34a;
+  --gris-cerrada: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none; /* Evita seleccionar texto al dar clics rápidos */
+}
+
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Contenedor principal del juego */
+.contenedor-juego {
+  background-color: var(--panel);
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 750px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   BARRA SUPERIOR (HUD: Nivel, Puntos, Agua)
+   ========================================= */
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--borde);
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+.encabezado h1 {
+  font-size: 1.4rem;
+  color: var(--azul-agua);
+}
+
+.btn-pausa {
+  background-color: var(--fondo);
+  border: 2px solid var(--borde);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-pausa:hover {
+  background-color: #e2e8f0;
+}
+
+.estadisticas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dato-caja {
+  background-color: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.rango-destacado {
+  color: var(--azul-agua);
+}
+
+/* Barra de agua desperdiciada */
+.contenedor-agua {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-grow: 1;
+  background-color: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.barra-progreso {
+  flex-grow: 1;
+  height: 16px;
+  background-color: #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.relleno-agua {
+  height: 100%;
+  width: 0%; /* Se actualiza con JavaScript (0% a 100%) */
+  background-color: var(--azul-agua);
+  transition: width 0.2s ease, background-color 0.3s ease;
+}
+
+/* Clase extra cuando el agua pasa del 75% */
+.relleno-agua.peligro {
+  background-color: var(--rojo-alerta);
+}
+
+/* =========================================
+   TABLERO DE LLAVES (Cuadrícula 3x3)
+   ========================================= */
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  background-color: #f8fafc;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.llave {
+  height: 110px;
+  background-color: var(--panel);
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.2rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.llave:active {
+  transform: scale(0.94); /* Efecto de clic */
+}
+
+.llave span {
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+/* Estado: Llave Cerrada (No tocar) */
+.llave.cerrada {
+  border-color: var(--gris-cerrada);
+  color: var(--gris-cerrada);
+  background-color: #f1f5f9;
+}
+
+/* Estado: Llave Abierta (¡Dar clic!) */
+.llave.abierta {
+  border-color: var(--azul-agua);
+  background-color: var(--azul-claro);
+  color: var(--azul-agua);
+  animation: pulsoAgua 0.8s infinite alternate;
+}
+
+@keyframes pulsoAgua {
+  from {
+    box-shadow: 0 0 4px rgba(2, 132, 199, 0.3);
+  }
+  to {
+    box-shadow: 0 0 14px rgba(2, 132, 199, 0.8);
+  }
+}
+
+/* =========================================
+   PIE DE PÁGINA (Reglas y Condiciones)
+   ========================================= */
+.panel-reglas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  border-top: 2px solid var(--borde);
+  padding-top: 15px;
+  font-size: 0.85rem;
+}
+
+.caja-info {
+  background-color: var(--fondo);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.caja-info h3 {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.caja-info ul {
+  padding-left: 18px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   PANTALLAS DE FIN DE JUEGO / VICTORIA (Modal)
+   ========================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.modal.oculto {
+  display: none;
+}
+
+.modal-contenido {
+  background-color: var(--panel);
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.modal-contenido h2 {
+  margin-bottom: 10px;
+  font-size: 1.6rem;
+}
+
+.modal-contenido p {
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.btn-principal {
+  background-color: var(--azul-agua);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-principal:hover {
+  background-color: #0369a1;
+}
